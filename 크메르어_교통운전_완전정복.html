@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>크메르어 교통·운전 완전 정복 🚦🚗 - 음성 재생 개선판</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans KR', 'Khmer OS Battambang', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #1e3c72, #7e22ce);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .audio-test {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .test-button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+        
+        .test-button:active {
+            transform: translateY(0);
+        }
+        
+        .category {
+            margin-bottom: 40px;
+        }
+        
+        .category-title {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        .word-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .word-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+        }
+        
+        .khmer-word {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2d3748;
+            cursor: pointer;
+            padding: 15px 25px;
+            background: linear-gradient(135deg, #e6f2ff 0%, #d4e9ff 100%);
+            border-radius: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+        
+        .khmer-word:hover {
+            background: linear-gradient(135deg, #cce5ff 0%, #b3d9ff 100%);
+            border-color: #1e3c72;
+            transform: scale(1.05);
+        }
+        
+        .khmer-word:active {
+            transform: scale(0.98);
+        }
+        
+        .speaker-icon {
+            font-size: 0.7em;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .pos-tag {
+            background: #ffd700;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .translations {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #1e3c72;
+        }
+        
+        .korean {
+            font-size: 1.4em;
+            color: #2d3748;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .example {
+            background: #f0f4ff;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 8px 0;
+            border-left: 3px solid #1e3c72;
+        }
+        
+        .example-khmer {
+            font-size: 1.3em;
+            color: #2d3748;
+            margin-bottom: 5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(30, 60, 114, 0.05);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .example-khmer:hover {
+            background: rgba(30, 60, 114, 0.15);
+            transform: translateX(5px);
+        }
+        
+        .playing {
+            animation: playing 1s ease-in-out infinite;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%) !important;
+        }
+        
+        @keyframes playing {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        
+        .audio-indicator {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 50px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            z-index: 10000;
+            font-size: 18px;
+            font-weight: bold;
+            display: none;
+            align-items: center;
+            gap: 15px;
+            animation: slideInUp 0.5s ease-out;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .audio-indicator.show {
+            display: flex;
+        }
+        
+        .method-selector {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .method-selector h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .method-button {
+            background: white;
+            border: 2px solid #ffc107;
+            padding: 12px 24px;
+            margin: 5px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .method-button:hover {
+            background: #ffc107;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .method-button.active {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚦 크메르어 교통·운전 완전 정복 🚗</h1>
+        <div class="subtitle">음성 재생 개선판 | 캄보디아 운전면허 시험 대비</div>
+
+        <!-- 오디오 테스트 섹션 -->
+       
+
+        <!-- 핵심 단어 -->
+        <div class="category">
+            <div class="category-title">🚗 핵심 교통 단어</div>
+            
+            <div class="word-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 20px;">
+                    <span class="khmer-word" onclick="playKhmer('បើកបរ')">
+                        បើកបរ <span class="speaker-icon">🔊</span>
+                    </span>
+                    <span class="pos-tag">동사</span>
+                </div>
+                
+                <div class="translations">
+                    <div class="korean">운전하다</div>
+                </div>
+                
+                <div style="margin: 15px 0;">
+                    <h4 style="color: #1e3c72; margin-bottom: 10px;">📝 예문</h4>
+                    <div class="example">
+                        <div class="example-khmer" onclick="playKhmer('ខ្ញុំបើកបរទៅធ្វើការ។')">
+                            ខ្ញុំបើកបរទៅធ្វើការ។ 🔊
+                        </div>
+                        <div style="color: #666; margin-top: 5px;">저는 운전해서 출근합니다.</div>
+                    </div>
+                    <div class="example">
+                        <div class="example-khmer" onclick="playKhmer('សូមបើកបរប្រុងប្រយ័ត្ន។')">
+                            សូមបើកបរប្រុងប្រយ័ត្ន។ 🔊
+                        </div>
+                        <div style="color: #666; margin-top: 5px;">조심해서 운전하세요.</div>
+                    </div>
+                </div>
+                
+                <div style="background: #ffe6e6; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <h4 style="color: #dc3545; margin-bottom: 10px;">🎯 발음 팁</h4>
+                    <strong>បើកបរ [baək bɑɑ]</strong><br>
+                    • បើក = "뻐엌" (열다)<br>
+                    • បរ = "바~" (운전하다)<br>
+                    • 전체: "뻐엌 바~"
+                </div>
+                
+                <div style="background: #d4edda; padding: 15px; border-radius: 10px;">
+                    <h4 style="color: #28a745; margin-bottom: 10px;">💡 암기 팁</h4>
+                    <strong>연상법:</strong> "뻬~엌" = 차 문 여는 소리 + 운전!<br>
+                    <strong>어원:</strong> បើក (열다) + បរ (운전) = 시동 켜고 운전
+                </div>
+            </div>
+
+            <div class="word-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 20px;">
+                    <span class="khmer-word" onclick="playKhmer('ប្រាប់ថ្នាល់')">
+                        ប្រាប់ថ្នាល់ <span class="speaker-icon">🔊</span>
+                    </span>
+                    <span class="pos-tag">명사</span>
+                </div>
+                
+                <div class="translations">
+                    <div class="korean">신호등</div>
+                </div>
+                
+                <div style="margin: 15px 0;">
+                    <h4 style="color: #1e3c72; margin-bottom: 10px;">📝 예문</h4>
+                    <div class="example">
+                        <div class="example-khmer" onclick="playKhmer('ប្រាប់ថ្នាល់ពណ៌ក្រហមត្រូវឈប់។')">
+                            ប្រាប់ថ្នាល់ពណ៌ក្រហមត្រូវឈប់។ 🔊
+                        </div>
+                        <div style="color: #666; margin-top: 5px;">빨간 신호등에는 멈춰야 합니다.</div>
+                    </div>
+                </div>
+                
+                <div style="background: #ffe6e6; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <h4 style="color: #dc3545; margin-bottom: 10px;">🎯 발음 팁</h4>
+                    <strong>ប្រាប់ថ្នាល់ [prap tnal]</strong><br>
+                    • ប្រាប់ = "쁘랍" (알리다)<br>
+                    • ថ្នាល់ = "뜨날" (단계)<br>
+                    • 전체: "쁘랍 뜨날"
+                </div>
+                
+                <div style="background: #d4edda; padding: 15px; border-radius: 10px;">
+                    <h4 style="color: #28a745; margin-bottom: 10px;">💡 암기 팁</h4>
+                    <strong>직역:</strong> "알려주는 단계" = 신호등<br>
+                    <strong>연상:</strong> 신호등이 단계별로 알려준다!
+                </div>
+            </div>
+
+            <div class="word-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 20px;">
+                    <span class="khmer-word" onclick="playKhmer('ពណ៌លឿង')">
+                        ពណ៌លឿង <span class="speaker-icon">🔊</span>
+                    </span>
+                    <span class="pos-tag">명사</span>
+                </div>
+                
+                <div class="translations">
+                    <div class="korean">🟡 노란색</div>
+                </div>
+                
+                <div style="margin: 15px 0;">
+                    <h4 style="color: #1e3c72; margin-bottom: 10px;">📝 예문</h4>
+                    <div class="example">
+                        <div class="example-khmer" onclick="playKhmer('នៅពេលឃើញពណ៌លឿងត្រូវសំកល់។')">
+                            នៅពេលឃើញពណ៌លឿងត្រូវសំកល់។ 🔊
+                        </div>
+                        <div style="color: #666; margin-top: 5px;">노란색을 볼 때는 속도를 줄여야 합니다.</div>
+                    </div>
+                </div>
+                
+                <div style="background: #d4edda; padding: 15px; border-radius: 10px;">
+                    <h4 style="color: #28a745; margin-bottom: 10px;">🎨 색상 관련 단어</h4>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+                        <button class="test-button" style="font-size: 14px; padding: 8px 16px;" onclick="playKhmer('ពណ៌ក្រហម')">
+                            🔴 ពណ៌ក្រហម (빨강) 🔊
+                        </button>
+                        <button class="test-button" style="font-size: 14px; padding: 8px 16px;" onclick="playKhmer('ពណ៌បៃតង')">
+                            🟢 ពណ៌បៃតង (초록) 🔊
+                        </button>
+                        <button class="test-button" style="font-size: 14px; padding: 8px 16px;" onclick="playKhmer('ពណ៌ខ្មៅ')">
+                            ⚫ ពណ៌ខ្មៅ (검정) 🔊
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="word-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 20px;">
+                    <span class="khmer-word" onclick="playKhmer('អ្នកបើកបរ')">
+                        អ្នកបើកបរ <span class="speaker-icon">🔊</span>
+                    </span>
+                    <span class="pos-tag">명사</span>
+                </div>
+                
+                <div class="translations">
+                    <div class="korean">운전자</div>
+                </div>
+                
+                <div style="margin: 15px 0;">
+                    <h4 style="color: #1e3c72; margin-bottom: 10px;">📝 예문</h4>
+                    <div class="example">
+                        <div class="example-khmer" onclick="playKhmer('អ្នកបើកបរត្រូវមានប័ណ្ណបើកបរ។')">
+                            អ្នកបើកបរត្រូវមានប័ណ្ណបើកបរ។ 🔊
+                        </div>
+                        <div style="color: #666; margin-top: 5px;">운전자는 운전면허증이 있어야 합니다.</div>
+                    </div>
+                </div>
+                
+                <div style="background: #d4edda; padding: 15px; border-radius: 10px;">
+                    <h4 style="color: #28a745; margin-bottom: 10px;">💡 단어 구조</h4>
+                    <strong>អ្នក</strong> (사람) + <strong>បើកបរ</strong> (운전하다)<br>
+                    = "운전하는 사람" = 운전자
+                </div>
+            </div>
+
+            <div class="word-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 20px;">
+                    <span class="khmer-word" onclick="playKhmer('ឈប់')">
+                        ឈប់ <span class="speaker-icon">🔊</span>
+                    </span>
+                    <span class="pos-tag">동사</span>
+                </div>
+                
+                <div class="translations">
+                    <div class="korean">멈추다, 정지하다</div>
+                </div>
+                
+                <div style="margin: 15px 0;">
+                    <h4 style="color: #1e3c72; margin-bottom: 10px;">📝 예문</h4>
+                    <div class="example">
+                        <div class="example-khmer" onclick="playKhmer('ត្រូវឈប់នៅពេលក្រហម។')">
+                            ត្រូវឈប់នៅពេលក្រហម។ 🔊
+                        </div>
+                        <div style="color: #666; margin-top: 5px;">빨간불에는 멈춰야 합니다.</div>
+                    </div>
+                </div>
+                
+                <div style="background: #ffe6e6; padding: 15px; border-radius: 10px;">
+                    <h4 style="color: #dc3545; margin-bottom: 10px;">🎯 발음 팁</h4>
+                    <strong>ឈប់ [cʰup]</strong><br>
+                    • "춥" 비슷하게 발음<br>
+                    • ់ 받침은 [p]로 입술을 닫음
+                </div>
+            </div>
+        </div>
+
+        <!-- 추가 핵심 표현 -->
+        <div class="category">
+            <div class="category-title">💬 필수 표현</div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px;">
+                <div class="example" style="cursor: pointer;" onclick="playKhmer('ត្រូវធ្វើតាមច្បាប់ចរាចរណ៍។')">
+                    <div class="example-khmer">
+                        ត្រូវធ្វើតាមច្បាប់ចរាចរណ៍។ 🔊
+                    </div>
+                    <div style="color: #666; margin-top: 5px;">교통법규를 따라야 합니다.</div>
+                </div>
+                
+                <div class="example" style="cursor: pointer;" onclick="playKhmer('សូមប្រុងប្រយ័ត្ន។')">
+                    <div class="example-khmer">
+                        សូមប្រុងប្រយ័ត្ន។ 🔊
+                    </div>
+                    <div style="color: #666; margin-top: 5px;">조심하세요.</div>
+                </div>
+                
+                <div class="example" style="cursor: pointer;" onclick="playKhmer('ផ្លូវនេះមានចរាចរណ៍ច្រើន។')">
+                    <div class="example-khmer">
+                        ផ្លូវនេះមានចរាចរណ៍ច្រើន។ 🔊
+                    </div>
+                    <div style="color: #666; margin-top: 5px;">이 길은 교통이 많습니다.</div>
+                </div>
+                
+                <div class="example" style="cursor: pointer;" onclick="playKhmer('កុំបើកបរលឿន។')">
+                    <div class="example-khmer">
+                        កុំបើកបរលឿន។ 🔊
+                    </div>
+                    <div style="color: #666; margin-top: 5px;">빨리 운전하지 마세요.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 재생 인디케이터 -->
+    <div id="audioIndicator" class="audio-indicator">
+        <span style="font-size: 28px;">🔊</span>
+        <span id="indicatorText">재생 중...</span>
+    </div>
+
+    <script>
+        let currentMethod = 1;
+        let currentAudio = null;
+        
+        // 재생 방법 설정
+        function setMethod(method) {
+            currentMethod = method;
+            
+            // 모든 버튼 비활성화
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById('method' + i).classList.remove('active');
+            }
+            
+            // 선택한 버튼 활성화
+            document.getElementById('method' + method).classList.add('active');
+            
+            console.log('재생 방법 변경:', method);
+        }
+        
+        // 크메르어 음성 재생 - 통합 함수
+        function playKhmer(text) {
+            console.log('재생 시도:', text, '방법:', currentMethod);
+            
+            // 시각적 피드백
+            showIndicator(text);
+            
+            // 선택된 방법으로 재생
+            switch(currentMethod) {
+                case 1:
+                    playMethod1(text);
+                    break;
+                case 2:
+                    playMethod2(text);
+                    break;
+                case 3:
+                    playMethod3(text);
+                    break;
+            }
+        }
+        
+        // 방법 1: Audio 객체 직접 재생
+        function playMethod1(text) {
+            // 기존 재생 중지
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            
+            const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=km&client=tw-ob&q=${encodeURIComponent(text)}`;
+            
+            currentAudio = new Audio(url);
+            currentAudio.play().then(() => {
+                console.log('✅ 방법 1 재생 성공');
+            }).catch(err => {
+                console.error('❌ 방법 1 실패:', err);
+                alert('방법 1이 작동하지 않습니다. 방법 2나 3을 시도해보세요!');
+            });
+        }
+        
+        // 방법 2: 새 창으로 열기
+        function playMethod2(text) {
+            const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=km&client=tw-ob&q=${encodeURIComponent(text)}`;
+            
+            // 작은 팝업 창으로 열기
+            const popup = window.open(url, 'tts', 'width=100,height=100,left=10000,top=10000');
+            
+            // 3초 후 자동 닫기
+            setTimeout(() => {
+                if (popup) popup.close();
+            }, 3000);
+            
+            console.log('✅ 방법 2: 새 창 열기');
+        }
+        
+        // 방법 3: 브라우저 내장 음성
+        function playMethod3(text) {
+            if ('speechSynthesis' in window) {
+                // 기존 재생 중지
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'km-KH';
+                utterance.rate = 0.8;
+                utterance.pitch = 1;
+                
+                utterance.onstart = () => {
+                    console.log('✅ 방법 3 재생 시작');
+                };
+                
+                utterance.onerror = (err) => {
+                    console.error('❌ 방법 3 실패:', err);
+                    alert('방법 3이 작동하지 않습니다. 방법 1이나 2를 시도해보세요!');
+                };
+                
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('이 브라우저는 방법 3을 지원하지 않습니다. 방법 1이나 2를 사용하세요!');
+            }
+        }
+        
+        // 테스트 함수들
+        function testAudio1() {
+            const result = document.getElementById('test-result');
+            result.innerHTML = '🔊 방법 1 테스트 중... (크메르어 "안녕하세요" 재생)';
+            playMethod1('សួស្តី');
+            setTimeout(() => {
+                result.innerHTML += '<br>✅ 소리가 들렸나요? 들렸으면 방법 1을 선택하세요!';
+            }, 2000);
+        }
+        
+        function testAudio2() {
+            const result = document.getElementById('test-result');
+            result.innerHTML = '🔊 방법 2 테스트 중... (새 창이 열리고 소리가 나야 합니다)';
+            playMethod2('សួស្តី');
+            setTimeout(() => {
+                result.innerHTML += '<br>✅ 소리가 들렸나요? 들렸으면 방법 2를 선택하세요!';
+            }, 2000);
+        }
+        
+        function testAudio3() {
+            const result = document.getElementById('test-result');
+            result.innerHTML = '🔊 방법 3 테스트 중... (브라우저 내장 음성)';
+            playMethod3('សួស្តី');
+            setTimeout(() => {
+                result.innerHTML += '<br>✅ 소리가 들렸나요? 들렸으면 방법 3을 선택하세요!';
+            }, 2000);
+        }
+        
+        // 시각적 인디케이터
+        function showIndicator(text) {
+            const indicator = document.getElementById('audioIndicator');
+            const indicatorText = document.getElementById('indicatorText');
+            
+            indicatorText.textContent = `🔊 ${text.substring(0, 20)}${text.length > 20 ? '...' : ''}`;
+            indicator.classList.add('show');
+            
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 2500);
+        }
+        
+        // 페이지 로드 시
+        window.addEventListener('load', function() {
+            console.log('🎉 페이지 로드 완료!');
+            
+            // 환영 메시지
+            setTimeout(() => {
+                alert('🚗 크메르어 교통·운전 학습 시작!\n\n' +
+                      '👉 먼저 맨 위의 "음성 재생 테스트" 버튼들을 클릭해서\n' +
+                      '   소리가 나오는 방법을 찾아주세요!\n\n' +
+                      '🔊 소리가 나오는 방법을 선택하면\n' +
+                      '   모든 크메르어 텍스트를 클릭해서 발음을 들을 수 있습니다!');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
